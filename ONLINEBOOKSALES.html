@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Online Book Sales System</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    background: linear-gradient(to right, #eef2f3, #dfe9f3);
+    overflow-x: hidden; /* prevents horizontal scroll */
+}
+
+header {
+    background: linear-gradient(90deg, #ff7e5f, #feb47b);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2.2em;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+nav button {
+    padding: 14px 22px;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav button:hover {
+    color: #ff7e5f;
+}
+
+.active {
+    border-bottom: 3px solid #ff7e5f;
+}
+
+.container {
+    padding: 25px;
+}
+
+.tab {
+    display: none;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+button.action {
+    margin-top: 10px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #ff7e5f, #feb47b);
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button.action:hover {
+    opacity: 0.85;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.book-img {
+    width: 100%;
+    max-height: 200px; /* limits image height */
+    object-fit: cover; /* keeps image nicely cropped */
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #333;
+    color: white;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+    }
+}
+</style>
+
+<script>
+function openTab(tabId) {
+    let tabs = document.getElementsByClassName('tab');
+    let buttons = document.querySelectorAll('nav button');
+
+    for (let tab of tabs) tab.style.display = 'none';
+    for (let btn of buttons) btn.classList.remove('active');
+
+    document.getElementById(tabId).style.display = 'block';
+    event.target.classList.add('active');
+}
+
+function browseBooks() {
+    alert('Showing available books...');
+}
+
+function orderBook() {
+    alert('Order placed successfully!');
+}
+
+function smsAlert() {
+    alert('SMS alerts activated!');
+}
+
+function showFeature(type) {
+    if(type === 'purchase') {
+        alert('Browse and purchase books easily!');
+    } else if(type === 'sms') {
+        alert('Get SMS updates for your orders.');
+    } else if(type === 'user') {
+        alert('Manage your account and profile here.');
+    } else if(type === 'device') {
+        alert('Access the system from mobile, tablet, or desktop.');
+    }
+}
+</script>
+</head>
+
+<body>
+
+<header>
+    <h1>📚 Online Book Sales System</h1>
+    <p>Your one-stop digital bookstore</p>
+</header>
+
+<nav>
+    <button onclick="openTab('home')" class="active">Home</button>
+    <button onclick="openTab('features')">Features</button>
+    <button onclick="openTab('services')">Services</button>
+    <button onclick="openTab('contact')">Contact</button>
+</nav>
+
+<div class="container">
+
+<div id="home" class="tab" style="display:block">
+    <div class="card">
+        <h2>Welcome</h2>
+        <p>Browse, purchase, and get notified about your favorite books easily.</p>
+        <img src="https://images.unsplash.com/photo-1512820790803-83ca734da794" class="book-img">
+        <button class="action" onclick="browseBooks()">Browse Books</button>
+    </div>
+</div>
+
+<div id="features" class="tab">
+    <div class="grid">
+        <div class="card">
+            📖 Easy Book Purchase
+            <button class="action" onclick="showFeature('purchase')">Try</button>
+        </div>
+        <div class="card">
+            📲 SMS Notifications
+            <button class="action" onclick="showFeature('sms')">Activate</button>
+        </div>
+        <div class="card">
+            👤 User Management
+            <button class="action" onclick="showFeature('user')">Manage</button>
+        </div>
+        <div class="card">
+            💻 Multi-device Access
+            <button class="action" onclick="showFeature('device')">View</button>
+        </div>
+    </div>
+</div>
+</div>
+
+<div id="services" class="tab">
+    <div class="card">
+        <h2>Our Services</h2>
+        <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f" class="book-img">
+        <button class="action" onclick="orderBook()">Order Book</button>
+        <button class="action" onclick="smsAlert()">Activate SMS</button>
+    </div>
+</div>
+
+<div id="contact" class="tab">
+    <div class="card">
+        <h2>Contact Us</h2>
+        <p>Email: support@booksystem.com</p>
+        <p>Phone: +91 7989148535</p>
+    </div>
+</div>
+
+</div>
+
+<footer>
+    © 2026 Book Sales System | B.HARSHAVARDHAN@24951A1232
+</footer>
+
+</body>
+</html>
